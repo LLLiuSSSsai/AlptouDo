@@ -1,0 +1,11 @@
+node_modules/
+dist/
+config.yaml
+*.tgz
+.alptoudo/
+.claude/
+CLAUDE.md
+
+# Playwright MCP 运行日志
+.playwright-mcp/
+.mewcode/

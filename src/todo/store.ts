@@ -1,0 +1,28 @@
+
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { join, dirname } from "node:path";
+import type { Task } from "./todo.js";
+
+export class TaskStore {
+  private filePath: string;
+
+  // Session-scoped store: .alptoudo/tasks/<listId>.json.
+  constructor(workDir: string, listId: string) {
+    this.filePath = join(workDir, ".alptoudo", "tasks", `${listId}.json`);
+  }
+
+  load(): Task[] {
+    if (!existsSync(this.filePath)) return [];
+    try {
+      const data = readFileSync(this.filePath, "utf-8");
+      return JSON.parse(data) as Task[];
+    } catch {
+      return [];
+    }
+  }
+
+  save(tasks: Task[]): void {
+    mkdirSync(dirname(this.filePath), { recursive: true });
+    writeFileSync(this.filePath, JSON.stringify(tasks, null, 2), "utf-8");
+  }
+}
